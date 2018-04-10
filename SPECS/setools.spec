@@ -4,7 +4,7 @@
 
 Name: setools
 Version: %{setools_maj_ver}.%{setools_min_ver}
-Release: 1.1%{?dist}
+Release: 2%{?dist}
 License: GPLv2
 URL: http://oss.tresys.com/projects/setools
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
@@ -17,7 +17,7 @@ Source: setools-%{version}-%{gitver}.tar.bz2
 Source1: setools.pam
 Source2: apol.desktop
 Source3: seaudit.desktop
-Patch1: 0001-Since-we-do-not-ship-neverallow-rules-all-always-fai.patch
+Patch1: 0001-libqpol-Do-not-fail-on-neverallow-rule-query.patch 
 Patch2: 0002-Fix-sepol-calls-to-work-with-latest-libsepol.patch
 Patch4: 0004-Apply-selinux_current_policy_path-patch.patch
 Patch5: 0005-Apply-seaudit-patch-for-progress.c.patch
@@ -37,8 +37,8 @@ Requires: setools-libs = %{version}-%{release} setools-libs-tcl = %{version}-%{r
 %define autoconf_ver 2.59
 %define bwidget_ver 1.8
 %define gtk_ver 2.8
-%define sepol_ver 2.5-0
-%define selinux_ver 2.5-0
+%define sepol_ver 2.5-8
+%define selinux_ver 2.5-12
 %define sqlite_ver 3.2.0
 %define swig_ver 2.0.7-3
 %define tcltk_ver 8.4.9
@@ -291,6 +291,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %postun libs-tcl -p /sbin/ldconfig
 
 %changelog
+* Thu Oct 19 2017 Vit Mojzis <vmojzis@redhat.com> - 3.3.8-2
+- libqpol: Do not fail on neverallow rule query
+
 * Mon May 23 2016 Petr Lautrbach <plautrba@redhat.com> - 3.3.8-1.1
 - Rebase to the latest setools3 sources
 
