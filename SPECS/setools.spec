@@ -1,14 +1,14 @@
 # % global setools_pre_ver rc
 # % global gitver f1e5b20
 
-%global sepol_ver 2.8-1
-%global selinux_ver 2.8-1
+%global sepol_ver 2.9-1
+%global selinux_ver 2.9-1
 
 %bcond_with     networkx
 
 Name:           setools
-Version:        4.2.0
-Release:        2%{?setools_pre_ver:.%{setools_pre_ver}}%{?dist}
+Version:        4.2.2
+Release:        1%{?setools_pre_ver:.%{setools_pre_ver}}%{?dist}
 Summary:        Policy analysis tools for SELinux
 
 License:        GPLv2
@@ -16,7 +16,6 @@ URL:            https://github.com/SELinuxProject/setools/wiki
 Source0:        https://github.com/SELinuxProject/setools/archive/%{version}%{?setools_pre_ver:-%{setools_pre_ver}}.tar.gz
 Source1:        setools.pam
 Source2:        apol.desktop
-
 Patch1001:      1001-Do-not-use-Werror-during-build.patch
 Patch1002:      1002-Do-not-export-use-setools.InfoFlowAnalysis-and-setoo.patch
 
@@ -112,7 +111,8 @@ Python modules designed to facilitate SELinux policy analysis.
 
 %build
 # Remove CFLAGS=... for noarch packages (unneeded)
-CFLAGS="%{optflags}" %{__python3} setup.py build
+%set_build_flags
+%{__python3} setup.py build
 
 
 %install
@@ -162,6 +162,18 @@ rm -rf %{buildroot}%{_bindir}/apol %{buildroot}%{python3_sitearch}/setoolsgui \
 %endif
 
 %changelog
+* Mon Jul 08 2019 Vit Mojzis <vmojzis@redhat.com> - 4.2.2-1
+- SETools 4.2.2 release
+
+* Mon May 13 2019 Vit Mojzis <vmojzis@redhat.com> - 4.2.1-3
+- Use %set_build_flags instead of %optflags
+
+* Mon May 06 2019 Vit Mojzis <vmojzis@redhat.com> - 4.2.1-2
+- SELinuxPolicy: Create a map of aliases on policy load (#1672631)
+
+* Tue Mar 26 2019 Petr Lautrbach <plautrba@redhat.com> - 4.2.1-1
+- SETools 4.2.1 release (#1581761, #1595582)
+
 * Fri Nov 16 2018 Lumír Balhar <lbalhar@redhat.com> - 4.2.0-2
 - Require platform-python-setuptools instead of python3-setuptools
 - Resolves: rhbz#1650548
