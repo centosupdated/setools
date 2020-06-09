@@ -1,4 +1,4 @@
-From acfb532e781d600271e5ab1ebc5d9d6d6ea3a7f8 Mon Sep 17 00:00:00 2001
+From d249ea3316fcfaa203055d2b1f2c52423216e7e7 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Tue, 30 Jul 2019 17:13:44 +0200
 Subject: [PATCH] Do not use NoteNotFound as it's not implemented in networkx-1
@@ -49,7 +49,7 @@ index 3239d2d..e15d8b8 100644
              # NetworkXNoPath: no paths or the target type is
              # not in the graph
 diff --git a/setools/infoflow.py b/setools/infoflow.py
-index 1b88efa..4fbe682 100644
+index 579e064..89e5c8e 100644
 --- a/setools/infoflow.py
 +++ b/setools/infoflow.py
 @@ -21,7 +21,7 @@ import logging
@@ -60,8 +60,8 @@ index 1b88efa..4fbe682 100644
 +from networkx.exception import NetworkXError, NetworkXNoPath
  
  from .descriptors import EdgeAttrIntMax, EdgeAttrList
- from .policyrep import TERuletype
-@@ -118,7 +118,7 @@ class InfoFlowAnalysis:
+ from .exception import RuleNotConditional
+@@ -124,7 +124,7 @@ class InfoFlowAnalysis:
          self.log.info("Generating one shortest information flow path from {0} to {1}...".
                        format(s, t))
  
@@ -70,7 +70,7 @@ index 1b88efa..4fbe682 100644
              # NodeNotFound: the type is valid but not in graph, e.g.
              # excluded or disconnected due to min weight
              # NetworkXNoPath: no paths or the target type is
-@@ -157,7 +157,7 @@ class InfoFlowAnalysis:
+@@ -163,7 +163,7 @@ class InfoFlowAnalysis:
          self.log.info("Generating all information flow paths from {0} to {1}, max length {2}...".
                        format(s, t, maxlen))
  
@@ -79,7 +79,7 @@ index 1b88efa..4fbe682 100644
              # NodeNotFound: the type is valid but not in graph, e.g.
              # excluded or disconnected due to min weight
              # NetworkXNoPath: no paths or the target type is
-@@ -191,7 +191,7 @@ class InfoFlowAnalysis:
+@@ -197,7 +197,7 @@ class InfoFlowAnalysis:
          self.log.info("Generating all shortest information flow paths from {0} to {1}...".
                        format(s, t))
  
@@ -89,5 +89,5 @@ index 1b88efa..4fbe682 100644
              # excluded or disconnected due to min weight
              # NetworkXNoPath: no paths or the target type is
 -- 
-2.22.0
+2.25.1
 
